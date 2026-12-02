@@ -420,11 +420,11 @@ Her PR'da CI şunları çalıştırır: lint, tip kontrolü, birim testleri, bui
 | 18 Kasım | İlk uygulama moderasyon onayı bekler | Onaysız yayınlanır, yönetici kaldırabilir | Yalnızca Play bağlantısı kabul edildiği için uygulama zaten Google'ın incelemesinden geçmiş |
 | Analiz | "Yeri dolmadan çıkış yok" zorunluluğu | Taahhüt + yönetici kararı + puan | Platform, Google tarafında ayrılmayı teknik olarak engelleyemez |
 
-### Analizin Bulduğu Açık Konu
+### Analizin Bulduğu Tutarsızlık
 
-Kural doğru, sorun metinlerde. Taahhüt metni ("yerim doldurulmadan ayrılmayacağım") ve çıkış talebi mesajı ("yerine yedek üye bulunana kadar halkada kalmanı rica ediyoruz"), ayrılan kişinin yerinin dolabileceğini ima ediyor. Ama İK-2'ye göre test başladıktan sonra kimse katılamıyor ve yedek havuzu ertelendi. Yani test sürerken yer hiçbir zaman dolmuyor. Metin bu haliyle ya hiç ayrılmamayı ya da gerçekleşmeyecek bir şeyi beklemeyi vaat ettiriyor. Asıl kural ise "ayrılmam bir uygulamayı 12'nin altına düşürecekse ayrılmamak". Talep ancak yönetici karar verince ya da halka bitince sonuçlanıyor.
+Kural doğruydu, sorun metindeydi. Çıkış talebi açıldığında gösterilen mesaj "yerine yedek üye bulunana kadar halkada kalmanı rica ediyoruz" diyordu. Ama İK-2'ye göre test başladıktan sonra kimse katılamıyor ve yedek havuzu ertelendi. Yani test sürerken ayrılan kişinin yeri hiçbir zaman dolmuyor ve mesaj, gerçekleşmeyecek bir şeyi bekletiyordu.
 
-**Öneri:** Metinler, gerçekte olanı söyleyecek şekilde düzeltilmeli. Örneğin: "Halka başladıktan sonra, ayrılmam bir uygulamayı 12 kişinin altına düşürecekse 14 gün bitene kadar ayrılmayacağım." Bekleyen talepler için yöneticiye bir karar süresi tanımlanmalı. Bu, ilk halkadan önce kapatılacak tek açık konu.
+**Çözüm:** Mesaj, talebin yöneticiye iletildiğini ve sonuçlanana kadar halkada kalınmasının rica edildiğini söyleyecek şekilde düzeltildi. Çıkış açıklamasındaki "yerin doldurulana kadar" ifadesi de "talebin sonuçlanana kadar" oldu ([PR #12](https://github.com/Tunc-Gamze/imecedev/pull/12)). Katılırken onaylanan taahhüt metni ürün sahibinin kararıyla olduğu gibi bırakıldı.
 
 ### Öğrenilenler
 
