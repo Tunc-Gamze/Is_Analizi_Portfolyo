@@ -14,9 +14,9 @@ Bu çalışma, ürün geliştirildikten sonra yapılan geriye dönük bir iş an
 
 **Dış koşul.** Google Play, 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesaplarından bir şart istiyor. Uygulama üretime çıkmadan önce, en az 12 test kullanıcısının son 14 gün boyunca kapalı teste kesintisiz kayıtlı kalması gerekiyor. Kurum hesapları bu şarttan muaf.
 
-**Problem.** Asıl zorluk 12 kişiyi bulmak değil, onları 14 gün boyunca testte tutmak. Test kullanıcıları Reddit'teki ve Türk forumlarındaki dağınık ilanlarla, birer birer toplanıyor. Kimin kaldığını izleyen bir yapı yok. 10. günde bir kişi ayrılırsa sayı 12'nin altına düşebiliyor ve süre baştan başlıyor. Ücretli "onay garantili" servisler ise hız sağlıyor ama gerçek kullanıcı geri bildirimi vermiyor.
+**Problem.** Bağımsız bir geliştirici için 12 test kullanıcısı bulmak başlı başına zor. Çevresinde yeterince Android kullanıcısı olmayan geliştirici, Reddit'te ve Türk forumlarında dağınık ilanlarla kişileri tek tek toplamaya çalışıyor. Geliştiricileri ve test etmek isteyen gönüllüleri bir araya getiren Türkçe bir yer yok. Ücretli "onay garantili" servisler hız sağlıyor ama gerçek kullanıcı geri bildirimi vermiyor. Kişiler bulunduktan sonra da bir dış bağımlılık kalıyor: Google'da 14 gün kesintisiz kalmak gerekiyor ve 12 kişiden biri bile ayrılırsa süre boşa gidiyor.
 
-**Vizyon.** İmeceDev, geliştiricilerin karşılıklılık ilkesiyle birbirini test ettiği, Türkçe ve ücretsiz bir topluluk sunar. Her halka herkesin 14 gününü aynı anda başlatır ve doğrulanamayan hiçbir bilgiyi doğrulanmış gibi göstermez.
+**Vizyon.** İmeceDev, oyun ve uygulama geliştiricileri ile gönüllü test kullanıcılarını aynı yerde toplayan, Türkçe ve ücretsiz bir topluluk sunar. Geliştiriciler karşılıklılık ilkesiyle birbirini test eder, gönüllüler destekçi olarak katılır. Her halka herkesin 14 gününü aynı anda başlatır ve doğrulanamayan hiçbir bilgiyi doğrulanmış gibi göstermez.
 
 ### Paydaşlar
 
@@ -185,7 +185,7 @@ Bu vakanın merkezindeki kurallar, Google'ın 12 kişi / 14 gün şartından tü
 | Kod | Kural | Gerekçe |
 | --- | --- | --- |
 | İK-1 | Halka, her uygulama 14 test kullanıcısına ulaştığında **ertesi gün** başlar | Google 12 ister. Aradaki 2 kişi, test sırasındaki ayrılmalara karşı tampondur. Ertesi gün kuralı, son katılanlara kurulum için zaman tanır |
-| İK-2 | Test başladıktan sonra **yeni katılım yoktur** | Geç katılan biri 14 gününü tamamlayamadan halka biter. Onun günleri sayılmaz |
+| İK-2 | Test başladıktan sonra **yeni katılım yoktur** | Google'da her kişinin 14 günü kendi katıldığı gün başlar. Ortada katılan biri, halka bittiğinde kendi 14 gününü tamamlamamış olur ve yarıda kalır. Halkanın ortak 14 gününe de katkı sağlamaz |
 | İK-3 | Test sürerken ayrılma, kalan her uygulamada en az 12 test kullanıcısı bırakıyorsa **hemen onaylanır** | Tampon bunun için vardır. Kişiyi gereksiz yere bekletmemek gerekir |
 | İK-4 | Ayrılma bir uygulamayı 12'nin altına düşürecekse talep **yöneticiye gider** | Platform Google tarafında ayrılmayı engelleyemez. Karar, durumu bilen bir insana bırakıldı |
 | İK-5 | Yönetici talebi reddedebilir ya da zorunlu durum (telefon bozuldu vb.) olarak onaylayabilir | Gerçek zorunluluklar kuralın dışında tutulmalı |
@@ -422,7 +422,7 @@ Her PR'da CI şunları çalıştırır: lint, tip kontrolü, birim testleri, bui
 
 ### Analizin Bulduğu Açık Konu
 
-Taahhüt metni ("yerim doldurulmadan ayrılmayacağım") ve çıkış talebi mesajı ("yerine yedek üye bulunana kadar halkada kalmanı rica ediyoruz"), ayrılan kişinin yerinin dolabileceğini ima ediyor. Ama İK-2'ye göre test başladıktan sonra kimse katılamıyor ve yedek havuzu ertelendi. Yani test sürerken yer hiçbir zaman dolmuyor. Talep ancak yönetici karar verince ya da halka bitince sonuçlanıyor.
+Kural doğru, sorun metinlerde. Taahhüt metni ("yerim doldurulmadan ayrılmayacağım") ve çıkış talebi mesajı ("yerine yedek üye bulunana kadar halkada kalmanı rica ediyoruz"), ayrılan kişinin yerinin dolabileceğini ima ediyor. Ama İK-2'ye göre test başladıktan sonra kimse katılamıyor ve yedek havuzu ertelendi. Yani test sürerken yer hiçbir zaman dolmuyor. Metin bu haliyle ya hiç ayrılmamayı ya da gerçekleşmeyecek bir şeyi beklemeyi vaat ettiriyor. Asıl kural ise "ayrılmam bir uygulamayı 12'nin altına düşürecekse ayrılmamak". Talep ancak yönetici karar verince ya da halka bitince sonuçlanıyor.
 
 **Öneri:** Metinler, gerçekte olanı söyleyecek şekilde düzeltilmeli. Örneğin: "Halka başladıktan sonra, ayrılmam bir uygulamayı 12 kişinin altına düşürecekse 14 gün bitene kadar ayrılmayacağım." Bekleyen talepler için yöneticiye bir karar süresi tanımlanmalı. Bu, ilk halkadan önce kapatılacak tek açık konu.
 
